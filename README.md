@@ -2,7 +2,8 @@
 
 Sazumi Chat is an open-source anonymous 1-on-1 chat web application and Android wrapper built by PT SAZUMI CLOUD INC.
 
-Live instance: https://anon.sazu.me
+Live instance: https://anon.sazu.me  
+Android APK: https://github.com/SazumiVicky/sazumichat/releases/latest/download/Sazumi-Chat.apk
 
 This repository is published openly so anyone can inspect the server relay, client-side encryption code, and Android APK source before using or installing it.
 
