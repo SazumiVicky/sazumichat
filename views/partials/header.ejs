@@ -1,0 +1,33 @@
+<header class="sticky top-0 z-40 w-full px-3 sm:px-6 lg:px-10 pt-3">
+  <nav class="w-full ios-liquid-bar rounded-full px-3.5 sm:px-6 h-14 flex items-center justify-between gap-3">
+    <a href="/" class="flex items-center gap-2.5 min-w-0">
+      <img src="https://avatars.githubusercontent.com/u/75471215?v=4" alt="Sazumi Chat" class="w-8 h-8 rounded-full object-cover ring-1 ring-white/20 shrink-0" />
+      <span class="font-bold tracking-tight text-sm sm:text-base text-white truncate">Sazumi Chat</span>
+    </a>
+
+    <div class="hidden md:flex items-center gap-7 text-xs font-medium text-zinc-400">
+      <a href="<%= typeof sazumi_is_home !== 'undefined' && sazumi_is_home ? '#sazumi_how' : '/#sazumi_how' %>" class="hover:text-white transition-colors">How it works</a>
+      <a href="<%= typeof sazumi_is_home !== 'undefined' && sazumi_is_home ? '#sazumi_features' : '/#sazumi_features' %>" class="hover:text-white transition-colors">Features</a>
+      <a href="<%= typeof sazumi_is_home !== 'undefined' && sazumi_is_home ? '#sazumi_faq' : '/#sazumi_faq' %>" class="hover:text-white transition-colors">FAQ</a>
+    </div>
+
+    <div class="flex items-center gap-2 shrink-0">
+      <% if (typeof sazumi_is_home !== "undefined" && sazumi_is_home) { %>
+      <div class="ios-liquid-pill px-3 py-1.5 flex items-center gap-2 text-xs text-zinc-300">
+        <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+        <span id="sazumi_online_landing">1</span>
+        <span class="hidden sm:inline text-zinc-400">online</span>
+      </div>
+      <button id="sazumi_nav_start" type="button" class="ios-liquid-primary px-4 py-1.5 text-xs font-semibold text-white flex items-center gap-1.5">
+        <span>Start Chat</span>
+        <i class="ph-bold ph-arrow-right"></i>
+      </button>
+      <% } else { %>
+      <a href="/" class="ios-liquid-primary px-4 py-1.5 text-xs font-semibold text-white flex items-center gap-1.5">
+        <span>Start Chat</span>
+        <i class="ph-bold ph-arrow-right"></i>
+      </a>
+      <% } %>
+    </div>
+  </nav>
+</header>

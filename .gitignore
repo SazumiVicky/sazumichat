@@ -1,0 +1,14 @@
+node_modules/
+package-lock.json
+.codegraph/
+.env
+public/downloads/*.apk
+android-app/.gradle/
+android-app/build/
+android-app/app/build/
+android-app/local.properties
+android-app/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png
+android-app/app/src/main/res/mipmap-xxxhdpi/ic_launcher_round.png
+android-app/app/src/main/res/drawable/sazumi_logo.png
+.DS_Store
+Thumbs.db

@@ -1,0 +1,335 @@
+<div id="sazumi_chat_view" class="hidden sazumi-chat-shell z-20 flex flex-col sazumi-chat-ambient">
+  <div class="absolute inset-0 z-0 pointer-events-none overflow-hidden">
+    <div class="ambient-orb sazumi-orb-top"></div>
+    <div class="ambient-orb sazumi-orb-bottom"></div>
+  </div>
+
+  <header class="w-full px-3 sm:px-5 pt-2.5 pb-2 shrink-0 relative z-30">
+    <div class="w-full ios-liquid-bar rounded-[22px] px-2.5 sm:px-4 h-14 sm:h-16 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2 sm:gap-3 min-w-0 flex-1">
+        <button id="sazumi_exit_btn" type="button" title="Home" class="w-9 h-9 rounded-full ios-liquid-pill flex items-center justify-center text-zinc-300 hover:text-white shrink-0">
+          <i class="ph-bold ph-caret-left text-base"></i>
+        </button>
+
+        <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-full ios-liquid-pill flex items-center justify-center text-indigo-300 shrink-0">
+          <i id="sazumi_peer_avatar_icon" class="ph-fill ph-user-circle text-lg"></i>
+        </div>
+
+        <div class="min-w-0 flex-1">
+          <div class="flex items-center gap-1.5 min-w-0">
+            <h2 id="sazumi_peer_alias" class="text-sm font-bold text-white truncate">Searching...</h2>
+            <span id="sazumi_shared_tag_badge" class="hidden px-2 py-0.5 rounded-full bg-indigo-500/25 text-indigo-200 text-[10px] font-semibold shrink-0"></span>
+          </div>
+          <button id="sazumi_verify_btn" type="button" class="flex items-center gap-1.5 text-[11px] text-emerald-400 hover:text-emerald-300 max-w-full">
+            <span id="sazumi_status_spin" class="sazumi-mini-bars">
+              <span class="sazumi-mini-bar"></span>
+              <span class="sazumi-mini-bar"></span>
+              <span class="sazumi-mini-bar"></span>
+              <span class="sazumi-mini-bar"></span>
+              <span class="sazumi-mini-bar"></span>
+            </span>
+            <i id="sazumi_status_icon" class="hidden ph-fill ph-seal-check text-xs shrink-0"></i>
+            <span id="sazumi_status_text" class="hidden truncate"></span>
+          </button>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <button id="sazumi_ttl_btn" type="button" title="Self-Destruct Timer" class="hidden md:flex ios-liquid-pill h-9 px-3 text-xs text-zinc-300 hover:text-white items-center gap-1.5">
+          <i class="ph-bold ph-fire text-sm text-amber-300"></i>
+          <span id="sazumi_ttl_label" class="text-[11px] font-semibold">Off</span>
+        </button>
+
+        <button id="sazumi_sound_btn" type="button" title="Sound" class="hidden md:flex w-9 h-9 rounded-full ios-liquid-pill items-center justify-center text-zinc-300 hover:text-white">
+          <i id="sazumi_sound_icon" class="ph-bold ph-speaker-high text-base"></i>
+        </button>
+
+        <button id="sazumi_blur_btn" type="button" title="Privacy Shield (Ctrl+B)" class="hidden md:flex w-9 h-9 rounded-full ios-liquid-pill items-center justify-center text-zinc-300 hover:text-white">
+          <i class="ph-bold ph-eye-slash text-base"></i>
+        </button>
+
+        <button id="sazumi_menu_btn" type="button" title="Controls" class="md:hidden w-9 h-9 rounded-full ios-liquid-pill flex items-center justify-center text-zinc-200">
+          <i class="ph-bold ph-sliders-horizontal text-base"></i>
+        </button>
+
+        <button id="sazumi_skip_btn" type="button" class="ios-liquid-danger h-9 px-3 sm:px-4 text-xs font-bold text-rose-200 hover:text-white flex items-center gap-1.5 shrink-0">
+          <i class="ph-bold ph-fast-forward text-sm"></i>
+          <span id="sazumi_skip_label">Skip</span>
+        </button>
+      </div>
+    </div>
+
+    <div id="sazumi_mobile_menu" class="hidden md:hidden absolute right-3 top-[70px] z-40 w-56 ios-liquid-surface !rounded-2xl p-2 space-y-1">
+      <button id="sazumi_m_ttl_btn" type="button" class="w-full px-3 py-2.5 rounded-xl hover:bg-white/5 flex items-center justify-between text-xs text-zinc-200">
+        <span class="flex items-center gap-2"><i class="ph-bold ph-fire text-amber-300"></i>Auto-Burn</span>
+        <span id="sazumi_m_ttl_label" class="text-zinc-400 font-semibold">Off</span>
+      </button>
+      <button id="sazumi_m_sound_btn" type="button" class="w-full px-3 py-2.5 rounded-xl hover:bg-white/5 flex items-center justify-between text-xs text-zinc-200">
+        <span class="flex items-center gap-2"><i class="ph-bold ph-speaker-high text-indigo-300"></i>Sound</span>
+        <span id="sazumi_m_sound_label" class="text-emerald-400 font-semibold">On</span>
+      </button>
+      <button id="sazumi_m_blur_btn" type="button" class="w-full px-3 py-2.5 rounded-xl hover:bg-white/5 flex items-center justify-between text-xs text-zinc-200">
+        <span class="flex items-center gap-2"><i class="ph-bold ph-eye-slash text-sky-300"></i>Privacy Shield</span>
+        <span class="text-zinc-500 text-[10px]">Ctrl+B</span>
+      </button>
+      <button id="sazumi_m_verify_btn" type="button" class="w-full px-3 py-2.5 rounded-xl hover:bg-white/5 flex items-center justify-between text-xs text-zinc-200">
+        <span class="flex items-center gap-2"><i class="ph-fill ph-seal-check text-emerald-400"></i>Verify E2EE</span>
+        <i class="ph-bold ph-caret-right text-zinc-500"></i>
+      </button>
+    </div>
+  </header>
+
+  <div id="sazumi_chat_body" class="relative z-10 flex-1 min-h-0 w-full overflow-hidden flex flex-col">
+    <div id="sazumi_search_overlay" class="absolute inset-0 z-10 flex flex-col items-center justify-center px-6 text-center sazumi-search-ambient">
+      <div class="sazumi-match-bars mb-5">
+        <span class="sazumi-match-bar"></span>
+        <span class="sazumi-match-bar"></span>
+        <span class="sazumi-match-bar"></span>
+        <span class="sazumi-match-bar"></span>
+        <span class="sazumi-match-bar"></span>
+      </div>
+      <h3 class="text-base sm:text-lg font-bold text-white tracking-tight">Finding an anonymous peer</h3>
+      <p id="sazumi_search_sub" class="mt-1.5 text-xs text-zinc-400">Generating ephemeral E2EE keys...</p>
+      <div class="mt-6 flex items-center gap-2.5">
+        <button id="sazumi_any_btn" type="button" class="hidden ios-liquid-primary px-4 py-2 text-xs font-semibold text-white">
+          Match Anyone
+        </button>
+        <button id="sazumi_cancel_search_btn" type="button" class="ios-liquid-pill px-5 py-2 text-xs font-semibold text-zinc-300 hover:text-white">
+          Cancel
+        </button>
+      </div>
+    </div>
+
+    <div id="sazumi_messages" class="sazumi-messages-area flex-1 min-h-0 w-full overflow-y-auto sazumi-scroll px-3 sm:px-6 lg:px-10 py-3 space-y-3"></div>
+
+    <div id="sazumi_typing_bar" class="hidden w-full px-4 sm:px-6 lg:px-10 pb-2 shrink-0">
+      <div class="inline-flex items-center gap-2.5 ios-liquid-pill px-3.5 py-2 sazumi-msg-anim">
+        <span id="sazumi_activity_visual" class="inline-flex items-center"></span>
+        <span id="sazumi_activity_label" class="text-[11px] font-medium text-zinc-300"></span>
+      </div>
+    </div>
+
+    <div id="sazumi_ended_bar" class="hidden w-full px-3 sm:px-6 lg:px-10 pb-3 shrink-0">
+      <div class="w-full ios-liquid-card !rounded-[20px] px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <i class="ph-fill ph-plugs text-rose-400 text-lg shrink-0"></i>
+          <span id="sazumi_ended_text" class="text-xs font-medium text-zinc-300">Peer disconnected. Session keys destroyed.</span>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button id="sazumi_next_btn" type="button" class="ios-liquid-primary px-4 py-2 text-xs font-bold text-white flex items-center gap-1.5">
+            <i class="ph-bold ph-shuffle"></i>
+            <span>New Match</span>
+          </button>
+          <button id="sazumi_home_btn" type="button" class="ios-liquid-pill px-3.5 py-2 text-xs font-semibold text-zinc-300">
+            Home
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="sazumi_composer_wrap" class="relative z-20 w-full shrink-0 sazumi-disabled">
+    <div class="ios-liquid-glass w-full px-3 sm:px-6 lg:px-10 pt-3.5 sazumi-safe-dock">
+      <div id="sazumi_reply_preview" class="hidden mb-2.5 ios-liquid-reply flex items-center justify-between gap-2.5">
+        <div class="min-w-0 flex-1">
+          <div class="flex items-center gap-1 text-[10px] font-semibold text-violet-300">
+            <i class="ph-bold ph-arrow-bend-up-left"></i>
+            <span id="sazumi_reply_author" class="truncate">Replying</span>
+          </div>
+          <p id="sazumi_reply_text" class="mt-0.5 text-xs text-zinc-300 truncate"></p>
+        </div>
+        <button id="sazumi_reply_close" type="button" class="w-7 h-7 rounded-full ios-liquid-pill flex items-center justify-center text-zinc-400 hover:text-white shrink-0">
+          <i class="ph-bold ph-x text-xs"></i>
+        </button>
+      </div>
+
+      <div id="sazumi_emoji_tray" class="hidden mb-2.5 flex items-center gap-1.5 overflow-x-auto sazumi-scroll pb-1">
+        <button type="button" class="sazumi-emoji-pick ios-liquid-pill px-2.5 py-1 text-base shrink-0">👋</button>
+        <button type="button" class="sazumi-emoji-pick ios-liquid-pill px-2.5 py-1 text-base shrink-0">😂</button>
+        <button type="button" class="sazumi-emoji-pick ios-liquid-pill px-2.5 py-1 text-base shrink-0">🔥</button>
+        <button type="button" class="sazumi-emoji-pick ios-liquid-pill px-2.5 py-1 text-base shrink-0">❤️</button>
+        <button type="button" class="sazumi-emoji-pick ios-liquid-pill px-2.5 py-1 text-base shrink-0">👀</button>
+        <button type="button" class="sazumi-emoji-pick ios-liquid-pill px-2.5 py-1 text-base shrink-0">✨</button>
+        <button type="button" class="sazumi-emoji-pick ios-liquid-pill px-2.5 py-1 text-base shrink-0">😮</button>
+        <button type="button" class="sazumi-emoji-pick ios-liquid-pill px-2.5 py-1 text-base shrink-0">🎧</button>
+        <button type="button" class="sazumi-emoji-pick ios-liquid-pill px-2.5 py-1 text-base shrink-0">🌙</button>
+        <button type="button" class="sazumi-emoji-pick ios-liquid-pill px-2.5 py-1 text-base shrink-0">🫡</button>
+        <button id="sazumi_ice_inline_btn" type="button" title="Random question" class="ios-liquid-pill w-9 h-8 flex items-center justify-center text-zinc-300 hover:text-white shrink-0">
+          <i class="ph-bold ph-dice-five text-base"></i>
+        </button>
+      </div>
+
+      <div id="sazumi_composer_normal" class="w-full flex items-end gap-2">
+        <input id="sazumi_file_input" type="file" accept="image/*" class="hidden" />
+        <button id="sazumi_img_btn" type="button" title="Encrypted Image" class="w-10 h-10 rounded-full ios-liquid-pill flex items-center justify-center text-zinc-300 hover:text-white shrink-0">
+          <i class="ph-bold ph-image text-lg"></i>
+        </button>
+
+        <button id="sazumi_emoji_btn" type="button" title="Emojis" class="w-10 h-10 rounded-full ios-liquid-pill flex items-center justify-center text-zinc-300 hover:text-white shrink-0">
+          <i class="ph-bold ph-smiley text-lg"></i>
+        </button>
+
+        <div class="flex-1 min-w-0 ios-liquid-input px-3.5 py-2 flex items-center min-h-[42px]">
+          <textarea id="sazumi_msg_input" rows="1" placeholder="Encrypted message..." class="w-full min-w-0 bg-transparent text-sm text-white placeholder-zinc-500 outline-none resize-none max-h-28 leading-snug"></textarea>
+        </div>
+
+        <button id="sazumi_voice_btn" type="button" title="Voice Message" class="w-10 h-10 rounded-full ios-liquid-pill flex items-center justify-center text-violet-300 hover:text-white shrink-0">
+          <i class="ph-fill ph-microphone text-lg"></i>
+        </button>
+
+        <button id="sazumi_send_btn" type="button" class="hidden w-10 h-10 rounded-full ios-liquid-primary flex items-center justify-center text-white shrink-0">
+          <i class="ph-fill ph-paper-plane-tilt text-lg"></i>
+        </button>
+      </div>
+
+      <div id="sazumi_record_bar" class="hidden w-full flex items-center gap-2">
+        <button id="sazumi_rec_cancel" type="button" title="Cancel" class="w-10 h-10 rounded-full ios-liquid-danger flex items-center justify-center text-rose-200 hover:text-white shrink-0">
+          <i class="ph-bold ph-trash text-lg"></i>
+        </button>
+
+        <div class="flex-1 min-w-0 ios-liquid-input px-3.5 h-[42px] flex items-center gap-2.5 overflow-hidden">
+          <span class="sazumi-rec-dot"></span>
+          <span id="sazumi_rec_time" class="sazumi-mono text-xs font-semibold text-zinc-200 shrink-0">0:00</span>
+          <div id="sazumi_rec_wave" class="flex-1 h-6 flex items-center justify-between gap-[3px] overflow-hidden"></div>
+        </div>
+
+        <button id="sazumi_rec_send" type="button" title="Send Voice" class="w-10 h-10 rounded-full ios-liquid-primary flex items-center justify-center text-white shrink-0">
+          <i class="ph-fill ph-paper-plane-tilt text-lg"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="sazumi_blur_shield" class="hidden fixed inset-0 z-50 flex flex-col items-center justify-center bg-black/60 backdrop-blur-xl cursor-pointer px-4">
+  <div class="ios-liquid-surface p-6 text-center w-full max-w-xs">
+    <i class="ph-fill ph-eye-slash text-3xl text-indigo-300 mb-3"></i>
+    <p class="text-sm font-bold text-white">Privacy Shield Active</p>
+    <p class="mt-1 text-xs text-zinc-400">Tap anywhere or press Ctrl+B to resume</p>
+  </div>
+</div>
+
+<div id="sazumi_security_modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4">
+  <div class="ios-liquid-surface max-w-sm w-full p-5">
+    <div class="flex items-center justify-between mb-4">
+      <div class="flex items-center gap-2">
+        <i class="ph-fill ph-seal-check text-emerald-400 text-xl"></i>
+        <h3 class="text-sm font-bold text-white">E2EE Verification</h3>
+      </div>
+      <button id="sazumi_modal_close" type="button" class="w-8 h-8 rounded-full ios-liquid-pill flex items-center justify-center text-zinc-400 hover:text-white">
+        <i class="ph-bold ph-x text-sm"></i>
+      </button>
+    </div>
+
+    <div class="ios-liquid-input p-3.5 text-center mb-4">
+      <p class="text-[10px] uppercase tracking-wider text-zinc-500 font-semibold mb-1">Shared SHA-256 Fingerprint</p>
+      <p id="sazumi_fingerprint_val" class="sazumi-mono text-sm font-semibold text-emerald-300 tracking-widest">----</p>
+    </div>
+
+    <div class="space-y-2 text-xs text-zinc-400 mb-5">
+      <div class="flex justify-between gap-2">
+        <span>Your Alias</span>
+        <span id="sazumi_modal_self" class="text-zinc-200 font-semibold truncate"></span>
+      </div>
+      <div class="flex justify-between gap-2">
+        <span>Peer Alias</span>
+        <span id="sazumi_modal_peer" class="text-zinc-200 font-semibold truncate"></span>
+      </div>
+      <div class="flex justify-between gap-2">
+        <span>Cipher</span>
+        <span class="text-indigo-300 font-semibold">ECDH P-256 / AES-256-GCM</span>
+      </div>
+    </div>
+
+    <div class="flex gap-2">
+      <button id="sazumi_copy_fp_btn" type="button" class="flex-1 ios-liquid-pill py-2.5 text-xs font-semibold text-white">
+        Copy Key
+      </button>
+      <button id="sazumi_report_btn" type="button" class="flex-1 ios-liquid-danger py-2.5 text-xs font-semibold text-rose-200">
+        Report & Skip
+      </button>
+    </div>
+  </div>
+</div>
+
+<div id="sazumi_delete_modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4">
+  <div class="ios-liquid-surface max-w-xs w-full p-5 text-center">
+    <div class="w-11 h-11 rounded-full ios-liquid-danger mx-auto mb-3 flex items-center justify-center text-rose-300">
+      <i class="ph-bold ph-trash text-lg"></i>
+    </div>
+    <h3 class="text-sm font-bold text-white">Delete for everyone?</h3>
+    <p class="mt-1.5 text-xs text-zinc-400">This message will be permanently removed from both screens.</p>
+    <div class="mt-5 flex gap-2">
+      <button id="sazumi_delete_cancel" type="button" class="flex-1 ios-liquid-pill py-2.5 text-xs font-semibold text-zinc-200">
+        Cancel
+      </button>
+      <button id="sazumi_delete_confirm" type="button" class="flex-1 ios-liquid-danger py-2.5 text-xs font-bold text-rose-200">
+        Delete
+      </button>
+    </div>
+  </div>
+</div>
+
+<div id="sazumi_img_modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+  <div class="ios-liquid-surface max-w-xs w-full p-5 text-center">
+    <div class="w-11 h-11 rounded-full ios-liquid-pill mx-auto mb-3 flex items-center justify-center text-violet-300">
+      <i class="ph-fill ph-image text-xl"></i>
+    </div>
+    <h3 class="text-sm font-bold text-white">Send Photo</h3>
+    <p class="mt-1 text-xs text-zinc-400">Choose how this photo appears.</p>
+
+    <div class="mt-5 space-y-2">
+      <button id="sazumi_img_send_vo" type="button" class="w-full ios-liquid-primary h-11 px-4 text-xs font-bold text-white flex items-center justify-center gap-2">
+        <i class="ph-fill ph-number-circle-one text-base"></i>
+        <span>Send as View Once</span>
+      </button>
+
+      <button id="sazumi_img_send_normal" type="button" class="w-full ios-liquid-pill h-11 px-4 text-xs font-semibold text-zinc-100 flex items-center justify-center gap-2">
+        <i class="ph-bold ph-paper-plane-tilt text-sm"></i>
+        <span>Send Normally</span>
+      </button>
+
+      <button id="sazumi_img_cancel" type="button" class="w-full py-2 text-xs font-medium text-zinc-500 hover:text-zinc-300 transition-colors">
+        Cancel
+      </button>
+    </div>
+  </div>
+</div>
+
+<div id="sazumi_vo_viewer" class="hidden fixed inset-0 z-[60] bg-black/95 flex flex-col sazumi-vo-locked">
+  <div class="w-full px-4 sm:px-6 pt-4 pb-2 shrink-0">
+    <div class="sazumi-vo-bar-track mb-3">
+      <div id="sazumi_vo_progress" class="sazumi-vo-bar-fill"></div>
+    </div>
+    <div class="flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2 text-xs text-zinc-300">
+        <i class="ph-fill ph-number-circle-one text-violet-300 text-base"></i>
+        <span class="font-semibold text-white">View Once</span>
+        <span id="sazumi_vo_sec" class="sazumi-mono text-[11px] text-zinc-400">10s</span>
+      </div>
+      <button id="sazumi_vo_close" type="button" class="w-9 h-9 rounded-full ios-liquid-pill flex items-center justify-center text-zinc-200 hover:text-white">
+        <i class="ph-bold ph-x text-base"></i>
+      </button>
+    </div>
+  </div>
+
+  <div id="sazumi_vo_stage" class="relative flex-1 min-h-0 w-full flex items-center justify-center p-4 overflow-hidden sazumi-vo-locked">
+    <video id="sazumi_vo_video" class="hidden max-w-full max-h-full rounded-[20px] pointer-events-none sazumi-vo-locked" playsinline muted autoplay loop disablepictureinpicture controlslist="nodownload noplaybackrate noremoteplayback"></video>
+    <div id="sazumi_vo_host" class="relative max-w-full max-h-full flex items-center justify-center sazumi-vo-locked"></div>
+    <div id="sazumi_vo_hint" class="absolute inset-0 z-10 flex flex-col items-center justify-center pointer-events-none px-6 text-center transition-opacity duration-150">
+      <div class="ios-liquid-pill px-4 py-2.5 flex items-center gap-2 text-xs font-semibold text-white">
+        <i class="ph-fill ph-fingerprint text-violet-300 text-base"></i>
+        <span>Hold & drag with 1 finger to peek</span>
+      </div>
+    </div>
+    <div id="sazumi_vo_shield" class="absolute inset-0 z-20 sazumi-vo-locked cursor-crosshair"></div>
+  </div>
+
+  <div class="w-full px-4 pb-5 pt-2 text-center shrink-0">
+    <span id="sazumi_vo_footer_note" class="text-[11px] text-zinc-500">Spotlight shield active. Multi-touch or capture attempts alert the sender.</span>
+  </div>
+</div>
+
+<div id="sazumi_lightbox" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-4 cursor-pointer">
+  <img id="sazumi_lightbox_img" src="" alt="" class="max-h-[88vh] max-w-[94vw] rounded-3xl object-contain" />
+</div>

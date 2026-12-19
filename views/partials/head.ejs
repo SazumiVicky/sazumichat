@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, interactive-widget=resizes-content" />
+  <title><%= sazumi_title %></title>
+  <meta name="description" content="Step into a quiet room with a total stranger. Private 1-on-1 anonymous chat with zero accounts and zero trace, powered by PT SAZUMI CLOUD INC." />
+  <meta name="keywords" content="Sazumi Chat, anonymous chat, private chat, encrypted chat, random chat, PT SAZUMI CLOUD INC" />
+  <meta name="author" content="PT SAZUMI CLOUD INC" />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#060609" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Sazumi Chat" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://anon.sazu.me" />
+  <meta property="og:site_name" content="Sazumi Chat" />
+  <meta property="og:title" content="<%= sazumi_title %>" />
+  <meta property="og:description" content="Speak freely and leave no trace. Private 1-on-1 anonymous chat powered by PT SAZUMI CLOUD INC." />
+  <meta property="og:image" content="https://avatars.githubusercontent.com/u/75471215?v=4" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="<%= sazumi_title %>" />
+  <meta name="twitter:description" content="Speak freely and leave no trace. Private 1-on-1 anonymous chat powered by PT SAZUMI CLOUD INC." />
+  <meta name="twitter:image" content="https://avatars.githubusercontent.com/u/75471215?v=4" />
+  <link rel="icon" type="image/x-icon" href="https://cdn.jsdelivr.net/gh/SazumiVicky/Storage@main/sazumiviki-ico.ico" />
+  <link rel="shortcut icon" type="image/x-icon" href="https://cdn.jsdelivr.net/gh/SazumiVicky/Storage@main/sazumiviki-ico.ico" />
+  <link rel="apple-touch-icon" href="https://cdn.jsdelivr.net/gh/SazumiVicky/Storage@main/sazumiviki-ico.ico" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+  <% if (typeof sazumi_is_home !== "undefined" && sazumi_is_home) { %>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/shaka-player/4.11.2/shaka-player.compiled.min.js" defer></script>
+  <% } %>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/sazumi.css?v=3" />
+  <% if (typeof sazumi_is_home !== "undefined" && sazumi_is_home) { %>
+  <script>
+    try {
+      const sazumi_boot = JSON.parse(sessionStorage.getItem("sazumi_session") || "null");
+      if (sazumi_boot && sazumi_boot.sazumi_in_chat) {
+        document.documentElement.classList.add("sazumi-boot-chat", "sazumi-chat-open");
+      }
+    } catch {}
+  </script>
+  <style>
+    .sazumi-boot-chat #sazumi_landing { display: none !important; }
+    .sazumi-boot-chat #sazumi_chat_view { display: flex !important; }
+  </style>
+  <% } %>
+</head>
+<body class="text-zinc-100 antialiased selection:bg-indigo-500/40 selection:text-white">

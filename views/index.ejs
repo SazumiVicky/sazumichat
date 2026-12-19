@@ -1,0 +1,348 @@
+<%- include("partials/head", { sazumi_title, sazumi_is_home: true }) %>
+  <div id="sazumi_toast_wrap" class="fixed top-4 left-1/2 -translate-x-1/2 z-[100] flex flex-col gap-2 items-center pointer-events-none w-full px-4"></div>
+
+  <div id="sazumi_landing" class="relative z-10 w-full min-h-screen flex flex-col">
+    <%- include("partials/header", { sazumi_is_home: true }) %>
+
+    <main class="relative z-10 flex-1 w-full px-4 sm:px-6 lg:px-10 pt-8 sm:pt-14 pb-16">
+      <section class="w-full grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+        <div class="lg:col-span-7 text-left">
+          <h1 class="sazumi-reveal-1 text-4xl sm:text-6xl xl:text-7xl font-extrabold tracking-tight text-white leading-[1.04]">
+            Speak Freely.
+            <span class="block bg-gradient-to-r from-violet-300 via-white to-indigo-300 bg-clip-text text-transparent">Leave No Trace.</span>
+          </h1>
+
+          <p class="sazumi-reveal-2 mt-5 text-sm sm:text-base lg:text-lg text-zinc-300 max-w-xl leading-relaxed">
+            Step into a quiet room with a total stranger. Say what is on your mind, skip whenever the vibe shifts, and walk away with nothing left behind.
+          </p>
+
+          <p class="sazumi-reveal-2 mt-3 text-xs sm:text-sm text-zinc-500 max-w-lg leading-relaxed">
+            No profiles to curate, no history following you around. Just unfiltered conversation that disappears when you do.
+          </p>
+
+          <div class="sazumi-reveal-3 mt-7 grid grid-cols-3 gap-2.5 sm:gap-3 max-w-lg">
+            <div class="ios-liquid-card !rounded-2xl p-3 sm:p-3.5">
+              <i class="ph-fill ph-mask-happy text-violet-300 text-lg"></i>
+              <p class="mt-1.5 text-xs font-bold text-white">Fresh Mask</p>
+              <p class="text-[11px] text-zinc-500">New name anytime</p>
+            </div>
+            <div class="ios-liquid-card !rounded-2xl p-3 sm:p-3.5">
+              <i class="ph-fill ph-timer text-amber-300 text-lg"></i>
+              <p class="mt-1.5 text-xs font-bold text-white">Timed Burn</p>
+              <p class="text-[11px] text-zinc-500">Fades on cue</p>
+            </div>
+            <div class="ios-liquid-card !rounded-2xl p-3 sm:p-3.5">
+              <i class="ph-fill ph-fast-forward text-sky-300 text-lg"></i>
+              <p class="mt-1.5 text-xs font-bold text-white">Clean Exit</p>
+              <p class="text-[11px] text-zinc-500">Skip in a tap</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="sazumi-reveal-2 lg:col-span-5 w-full">
+          <div class="ios-liquid-surface p-5 sm:p-6 w-full">
+            <div class="flex items-center justify-between gap-3 pb-4 border-b border-white/[0.08]">
+              <div class="flex items-center gap-3 min-w-0">
+                <div class="w-12 h-12 rounded-2xl ios-liquid-pill flex items-center justify-center text-violet-300 shrink-0">
+                  <i id="sazumi_self_avatar_icon" class="ph-fill ph-ghost text-2xl"></i>
+                </div>
+                <div class="min-w-0">
+                  <p class="text-[10px] uppercase tracking-wider text-zinc-500 font-semibold">Your Alias</p>
+                  <p id="sazumi_self_alias_display" class="text-sm sm:text-base font-bold text-white truncate"><%= sazumi_default_alias %></p>
+                </div>
+              </div>
+              <button id="sazumi_reroll_btn" type="button" class="ios-liquid-pill px-3.5 py-2 text-xs font-semibold text-zinc-200 hover:text-white flex items-center gap-1.5 shrink-0">
+                <i class="ph-bold ph-shuffle text-sm"></i>
+                <span>Reroll</span>
+              </button>
+            </div>
+
+            <div class="mt-4">
+              <div class="flex items-center justify-between mb-2.5">
+                <span class="text-xs font-medium text-zinc-400">Match by topic (optional)</span>
+                <span id="sazumi_tag_count" class="text-[11px] text-zinc-500">0/5</span>
+              </div>
+
+              <div id="sazumi_preset_tags" class="flex flex-wrap gap-2 mb-3">
+                <button type="button" data-tag="tech" class="sazumi-tag-btn ios-liquid-pill px-3 py-1.5 text-xs text-zinc-300 hover:text-white">#tech</button>
+                <button type="button" data-tag="music" class="sazumi-tag-btn ios-liquid-pill px-3 py-1.5 text-xs text-zinc-300 hover:text-white">#music</button>
+                <button type="button" data-tag="gaming" class="sazumi-tag-btn ios-liquid-pill px-3 py-1.5 text-xs text-zinc-300 hover:text-white">#gaming</button>
+                <button type="button" data-tag="movies" class="sazumi-tag-btn ios-liquid-pill px-3 py-1.5 text-xs text-zinc-300 hover:text-white">#movies</button>
+                <button type="button" data-tag="latenight" class="sazumi-tag-btn ios-liquid-pill px-3 py-1.5 text-xs text-zinc-300 hover:text-white">#latenight</button>
+                <button type="button" data-tag="anime" class="sazumi-tag-btn ios-liquid-pill px-3 py-1.5 text-xs text-zinc-300 hover:text-white">#anime</button>
+              </div>
+
+              <div class="ios-liquid-input flex items-center px-3.5 h-11">
+                <i class="ph ph-hash text-zinc-500 text-base mr-2 shrink-0"></i>
+                <input id="sazumi_custom_tag" type="text" maxlength="18" placeholder="Add topic & press Enter" class="w-full min-w-0 bg-transparent text-xs sm:text-sm text-white placeholder-zinc-500 outline-none" />
+              </div>
+              <div id="sazumi_selected_tags" class="flex flex-wrap gap-1.5 mt-2.5 empty:hidden"></div>
+            </div>
+
+            <button id="sazumi_start_btn" type="button" class="mt-5 w-full ios-liquid-primary h-12 px-6 text-sm font-bold text-white flex items-center justify-center gap-2">
+              <i class="ph-fill ph-chats-circle text-lg"></i>
+              <span>Start Anonymous Chat</span>
+            </button>
+
+            <a id="sazumi_apk_btn" href="/download/apk" class="mt-2.5 w-full ios-liquid-pill h-11 px-5 text-xs font-semibold text-zinc-200 hover:text-white flex items-center justify-center gap-2">
+              <i class="ph-fill ph-android-logo text-emerald-400 text-base"></i>
+              <span>Install Android App</span>
+              <span class="px-2 py-0.5 rounded-full bg-white/10 text-[10px] text-zinc-300">APK</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section id="sazumi_how" class="w-full mt-16 sm:mt-20">
+        <div class="mb-5">
+          <h2 class="text-xl sm:text-2xl font-bold text-white tracking-tight">How it works</h2>
+          <p class="mt-1 text-xs sm:text-sm text-zinc-400">Three quick steps to start talking without revealing who you are.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5 sm:gap-4">
+          <div class="ios-liquid-card p-5 flex items-start gap-3.5">
+            <span class="sazumi-mono text-xs font-bold text-violet-300 ios-liquid-pill px-2.5 py-1 shrink-0">01</span>
+            <div>
+              <h3 class="text-sm font-bold text-white">Wear a Mask</h3>
+              <p class="mt-1 text-xs text-zinc-400 leading-relaxed">Spin a fresh alias and pick a topic if you want.</p>
+            </div>
+          </div>
+
+          <div class="ios-liquid-card p-5 flex items-start gap-3.5">
+            <span class="sazumi-mono text-xs font-bold text-violet-300 ios-liquid-pill px-2.5 py-1 shrink-0">02</span>
+            <div>
+              <h3 class="text-sm font-bold text-white">Cross Paths</h3>
+              <p class="mt-1 text-xs text-zinc-400 leading-relaxed">Drop straight into a live room with someone new.</p>
+            </div>
+          </div>
+
+          <div class="ios-liquid-card p-5 flex items-start gap-3.5">
+            <span class="sazumi-mono text-xs font-bold text-violet-300 ios-liquid-pill px-2.5 py-1 shrink-0">03</span>
+            <div>
+              <h3 class="text-sm font-bold text-white">Walk Away Clean</h3>
+              <p class="mt-1 text-xs text-zinc-400 leading-relaxed">Skip anytime and watch the room disappear.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="w-full mt-12 sm:mt-16">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <div class="ios-liquid-card p-6 sm:p-7">
+            <p class="text-[11px] uppercase tracking-wider text-violet-300 font-semibold">Zero Noise</p>
+            <h3 class="mt-2 text-lg sm:text-xl font-bold text-white tracking-tight">A quiet corner of the internet.</h3>
+            <p class="mt-2 text-xs sm:text-sm text-zinc-400 leading-relaxed">
+              No feeds, no follower counts, and no algorithm deciding who you meet. Every room opens as a clean slate between two people who just want to talk.
+            </p>
+          </div>
+
+          <div class="ios-liquid-card p-6 sm:p-7">
+            <p class="text-[11px] uppercase tracking-wider text-indigo-300 font-semibold">Built to Vanish</p>
+            <h3 class="mt-2 text-lg sm:text-xl font-bold text-white tracking-tight">Here for the moment, gone after.</h3>
+            <p class="mt-2 text-xs sm:text-sm text-zinc-400 leading-relaxed">
+              Share a late night thought, trade a quick laugh, or vent freely. Once you hit skip or close the tab, the conversation is gone for good.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="sazumi_features" class="w-full mt-16 sm:mt-20">
+        <div class="mb-5">
+          <h2 class="text-xl sm:text-2xl font-bold text-white tracking-tight">Features</h2>
+          <p class="mt-1 text-xs sm:text-sm text-zinc-400">Everything designed to keep your conversations fast, private, and effortless.</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div class="ios-liquid-card ios-liquid-card-hover p-5">
+            <div class="w-10 h-10 rounded-2xl ios-liquid-pill flex items-center justify-center text-indigo-300 mb-3.5">
+              <i class="ph-fill ph-lock-laminated text-xl"></i>
+            </div>
+            <h3 class="text-sm font-bold text-white">ECDH + AES-256-GCM</h3>
+            <p class="mt-1.5 text-xs text-zinc-400 leading-relaxed">Ephemeral session keys created in your browser. Server only relays ciphertext.</p>
+          </div>
+
+          <div class="ios-liquid-card ios-liquid-card-hover p-5">
+            <div class="w-10 h-10 rounded-2xl ios-liquid-pill flex items-center justify-center text-purple-300 mb-3.5">
+              <i class="ph-fill ph-detective text-xl"></i>
+            </div>
+            <h3 class="text-sm font-bold text-white">Dual Peer Privacy</h3>
+            <p class="mt-1.5 text-xs text-zinc-400 leading-relaxed">Random codenames for User 1 & User 2. No signup, no database, no logs.</p>
+          </div>
+
+          <div class="ios-liquid-card ios-liquid-card-hover p-5">
+            <div class="w-10 h-10 rounded-2xl ios-liquid-pill flex items-center justify-center text-sky-300 mb-3.5">
+              <i class="ph-fill ph-fast-forward text-xl"></i>
+            </div>
+            <h3 class="text-sm font-bold text-white">Instant Skip</h3>
+            <p class="mt-1.5 text-xs text-zinc-400 leading-relaxed">Move to a new stranger instantly or press Escape twice anytime.</p>
+          </div>
+
+          <div class="ios-liquid-card ios-liquid-card-hover p-5">
+            <div class="w-10 h-10 rounded-2xl ios-liquid-pill flex items-center justify-center text-amber-300 mb-3.5">
+              <i class="ph-fill ph-fire text-xl"></i>
+            </div>
+            <h3 class="text-sm font-bold text-white">Self-Destruct Timer</h3>
+            <p class="mt-1.5 text-xs text-zinc-400 leading-relaxed">Auto-burn messages after 10s, 30s, or 60s on both devices.</p>
+          </div>
+
+          <div class="ios-liquid-card ios-liquid-card-hover p-5">
+            <div class="w-10 h-10 rounded-2xl ios-liquid-pill flex items-center justify-center text-emerald-300 mb-3.5">
+              <i class="ph-fill ph-image-square text-xl"></i>
+            </div>
+            <h3 class="text-sm font-bold text-white">Encrypted Media</h3>
+            <p class="mt-1.5 text-xs text-zinc-400 leading-relaxed">Images are compressed and encrypted client-side prior to transmission.</p>
+          </div>
+
+          <div class="ios-liquid-card ios-liquid-card-hover p-5">
+            <div class="w-10 h-10 rounded-2xl ios-liquid-pill flex items-center justify-center text-rose-300 mb-3.5">
+              <i class="ph-fill ph-eye-slash text-xl"></i>
+            </div>
+            <h3 class="text-sm font-bold text-white">Panic Shield</h3>
+            <p class="mt-1.5 text-xs text-zinc-400 leading-relaxed">Blur your screen instantly with one tap or Ctrl+B.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="sazumi_faq" class="w-full mt-16 sm:mt-20">
+        <div class="mb-5">
+          <h2 class="text-xl sm:text-2xl font-bold text-white tracking-tight">FAQ</h2>
+          <p class="mt-1 text-xs sm:text-sm text-zinc-400">Simple answers before you jump in.</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-3.5 items-start">
+          <div class="space-y-3.5">
+            <div class="sazumi-faq-item ios-liquid-card overflow-hidden" data-open="false">
+              <button type="button" class="sazumi-faq-trigger w-full px-5 py-4 flex items-center justify-between gap-3 text-left">
+                <span class="text-sm font-semibold text-white">Are my chats private?</span>
+                <i class="sazumi-faq-icon ph-bold ph-plus text-zinc-400 shrink-0 transition-transform duration-200"></i>
+              </button>
+              <div class="sazumi-faq-content">
+                <div class="overflow-hidden">
+                  <p class="px-5 pb-4 text-xs sm:text-sm text-zinc-400">Yes. Conversations are protected end-to-end directly between both browsers.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="sazumi-faq-item ios-liquid-card overflow-hidden" data-open="false">
+              <button type="button" class="sazumi-faq-trigger w-full px-5 py-4 flex items-center justify-between gap-3 text-left">
+                <span class="text-sm font-semibold text-white">Do I need an account?</span>
+                <i class="sazumi-faq-icon ph-bold ph-plus text-zinc-400 shrink-0 transition-transform duration-200"></i>
+              </button>
+              <div class="sazumi-faq-content">
+                <div class="overflow-hidden">
+                  <p class="px-5 pb-4 text-xs sm:text-sm text-zinc-400">No. You get a random alias immediately and nothing is stored after you leave.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="sazumi-faq-item ios-liquid-card overflow-hidden" data-open="false">
+              <button type="button" class="sazumi-faq-trigger w-full px-5 py-4 flex items-center justify-between gap-3 text-left">
+                <span class="text-sm font-semibold text-white">Can I delete a sent message?</span>
+                <i class="sazumi-faq-icon ph-bold ph-plus text-zinc-400 shrink-0 transition-transform duration-200"></i>
+              </button>
+              <div class="sazumi-faq-content">
+                <div class="overflow-hidden">
+                  <p class="px-5 pb-4 text-xs sm:text-sm text-zinc-400">Yes. Tap your message bubble and confirm Delete to remove it from both screens.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="sazumi-faq-item ios-liquid-card overflow-hidden" data-open="false">
+              <button type="button" class="sazumi-faq-trigger w-full px-5 py-4 flex items-center justify-between gap-3 text-left">
+                <span class="text-sm font-semibold text-white">How does Skip work?</span>
+                <i class="sazumi-faq-icon ph-bold ph-plus text-zinc-400 shrink-0 transition-transform duration-200"></i>
+              </button>
+              <div class="sazumi-faq-content">
+                <div class="overflow-hidden">
+                  <p class="px-5 pb-4 text-xs sm:text-sm text-zinc-400">Tap Skip twice or press Esc twice to leave the current chat and find someone new.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="sazumi-faq-item ios-liquid-card overflow-hidden" data-open="false">
+              <button type="button" class="sazumi-faq-trigger w-full px-5 py-4 flex items-center justify-between gap-3 text-left">
+                <span class="text-sm font-semibold text-white">Why use the Web version?</span>
+                <i class="sazumi-faq-icon ph-bold ph-plus text-zinc-400 shrink-0 transition-transform duration-200"></i>
+              </button>
+              <div class="sazumi-faq-content">
+                <div class="overflow-hidden">
+                  <p class="px-5 pb-4 text-xs sm:text-sm text-zinc-400">Jump in instantly from any phone or computer with zero downloads, zero storage used, and full encrypted chat right in your browser.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-3.5">
+            <div class="sazumi-faq-item ios-liquid-card overflow-hidden" data-open="false">
+              <button type="button" class="sazumi-faq-trigger w-full px-5 py-4 flex items-center justify-between gap-3 text-left">
+                <span class="text-sm font-semibold text-white">Can I send photos and voice notes?</span>
+                <i class="sazumi-faq-icon ph-bold ph-plus text-zinc-400 shrink-0 transition-transform duration-200"></i>
+              </button>
+              <div class="sazumi-faq-content">
+                <div class="overflow-hidden">
+                  <p class="px-5 pb-4 text-xs sm:text-sm text-zinc-400">Yes. You can share images and live voice messages directly inside the chat room.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="sazumi-faq-item ios-liquid-card overflow-hidden" data-open="false">
+              <button type="button" class="sazumi-faq-trigger w-full px-5 py-4 flex items-center justify-between gap-3 text-left">
+                <span class="text-sm font-semibold text-white">What happens if I refresh the page?</span>
+                <i class="sazumi-faq-icon ph-bold ph-plus text-zinc-400 shrink-0 transition-transform duration-200"></i>
+              </button>
+              <div class="sazumi-faq-content">
+                <div class="overflow-hidden">
+                  <p class="px-5 pb-4 text-xs sm:text-sm text-zinc-400">Your active chat stays open so a quick refresh will not kick you back to home.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="sazumi-faq-item ios-liquid-card overflow-hidden" data-open="false">
+              <button type="button" class="sazumi-faq-trigger w-full px-5 py-4 flex items-center justify-between gap-3 text-left">
+                <span class="text-sm font-semibold text-white">How do disappearing messages work?</span>
+                <i class="sazumi-faq-icon ph-bold ph-plus text-zinc-400 shrink-0 transition-transform duration-200"></i>
+              </button>
+              <div class="sazumi-faq-content">
+                <div class="overflow-hidden">
+                  <p class="px-5 pb-4 text-xs sm:text-sm text-zinc-400">Turn on Auto-Burn in the chat header to make messages vanish after 10s, 30s, or 60s.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="sazumi-faq-item ios-liquid-card overflow-hidden" data-open="false">
+              <button type="button" class="sazumi-faq-trigger w-full px-5 py-4 flex items-center justify-between gap-3 text-left">
+                <span class="text-sm font-semibold text-white">How do I hide my screen quickly?</span>
+                <i class="sazumi-faq-icon ph-bold ph-plus text-zinc-400 shrink-0 transition-transform duration-200"></i>
+              </button>
+              <div class="sazumi-faq-content">
+                <div class="overflow-hidden">
+                  <p class="px-5 pb-4 text-xs sm:text-sm text-zinc-400">Tap the eye icon in the chat header or press Ctrl+B to blur your screen instantly.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="sazumi-faq-item ios-liquid-card overflow-hidden" data-open="false">
+              <button type="button" class="sazumi-faq-trigger w-full px-5 py-4 flex items-center justify-between gap-3 text-left">
+                <span class="text-sm font-semibold text-white">What is the advantage of the Android APK?</span>
+                <i class="sazumi-faq-icon ph-bold ph-plus text-zinc-400 shrink-0 transition-transform duration-200"></i>
+              </button>
+              <div class="sazumi-faq-content">
+                <div class="overflow-hidden">
+                  <p class="px-5 pb-4 text-xs sm:text-sm text-zinc-400">The Android app locks View Once photos at the OS level so screenshots and screen recordings turn black automatically, with a native dark experience.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <%- include("partials/footer") %>
+  </div>
+
+  <%- include("partials/chat") %>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/js/sazumi.js?v=3"></script>
+</body>
+</html>
