@@ -3,6 +3,8 @@ on:
   push:
     branches: [main, master]
   workflow_dispatch:
+permissions:
+  contents: write
 jobs:
   build_apk:
     runs-on: ubuntu-latest
@@ -17,7 +19,20 @@ jobs:
           gradle-version: 8.9
       - run: cd android-app && java -Djava.awt.headless=true gen_icon.java
       - run: gradle -p android-app assembleDebug --no-daemon
+      - run: |
+          cp android-app/app/build/outputs/apk/debug/app-debug.apk Sazumi-Chat.apk
+          sha256sum Sazumi-Chat.apk > Sazumi-Chat.apk.sha256
       - uses: actions/upload-artifact@v4
         with:
           name: Sazumi-Chat-APK
-          path: android-app/app/build/outputs/apk/debug/app-debug.apk
+          path: Sazumi-Chat.apk
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest
+          name: Sazumi Chat Android APK
+          body: Official open-source Android APK built automatically from this repository.
+          files: |
+            Sazumi-Chat.apk
+            Sazumi-Chat.apk.sha256
+          make_latest: true
+          overwrite_files: true
